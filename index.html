@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Levantamento de Requisitos - App Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        premiumBlue: '#0A192F',
+                        premiumGold: '#D4AF37',
+                        premiumGoldHover: '#AA8C2C',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Customizações finas */
+        select, input, textarea {
+            background-color: #112240 !important;
+            border: 1px solid #233554 !important;
+            color: #FFFFFF !important;
+        }
+        select:focus, input:focus, textarea:focus {
+            border-color: #D4AF37 !important;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-[#0A192F] to-[#112240] text-white min-h-screen font-sans antialiased">
+
+    <div class="max-w-4xl mx-auto px-4 py-12">
+        
+        <header class="text-center mb-12 border-b border-[#233554] pb-8">
+            <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-[#E2E8F0] to-[#D4AF37] tracking-tight">
+                Levantamento de Requisitos
+            </h1>
+            <p class="text-[#8892B0] mt-3 text-lg">Defina o escopo e a identidade visual do seu novo aplicativo</p>
+        </header>
+
+        <form id="checklistForm" class="space-y-8">
+            
+            <section class="bg-[#112240] p-6 rounded-xl border border-[#233554] shadow-xl">
+                <div class="flex items-center space-x-3 mb-6">
+                    <span class="text-premiumGold font-bold text-xl">01.</span>
+                    <h2 class="text-xl font-semibold tracking-wide border-b-2 border-premiumGold pb-1">Identificação Básica e Perfil</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-[#CCD6F6] mb-2">Tipo de Perfil</label>
+                        <select id="tipoPerfil" class="w-full p-3 rounded-lg text-sm focus:ring-2 focus:ring-premiumGold">
+                            <option value="" disabled selected>Selecione uma opção...</option>
+                            <option value="PF">Pessoa Física / Profissional Liberal</option>
+                            <option value="PJ">Pessoa Jurídica / Empresa</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-[#CCD6F6] mb-2">Nome / Razão Social</label>
+                        <input type="text" id="nomeCliente" placeholder="Nome completo ou Razão Social" class="w-full p-3 rounded-lg text-sm">
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-[#CCD6F6] mb-2">Segmento / Ramo de Atuação</label>
+                        <input type="text" id="ramoAtuacao" placeholder="Ex: Escritório de Advocacia, Consultório de Odontologia, Logística..." class="w-full p-3 rounded-lg text-sm">
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-[#112240] p-6 rounded-xl border border-[#233554] shadow-xl">
+                <div class="flex items-center space-x-3 mb-6">
+                    <span class="text-premiumGold font-bold text-xl">02.</span>
+                    <h2 class="text-xl font-semibold tracking-wide border-b-2 border-premiumGold pb-1">Identidade Visual e Estética</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-[#CCD6F6] mb-2">Já possui logomarca pronta?</label>
+                        <select id="possuiLogo" class="w-full p-3 rounded-lg text-sm">
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="Sim - Vetor/Alta Resolução">Sim (Possuo arquivo em alta resolução/vetor)</option>
+                            <option value="Não - Usar texto">Não (Desejo apenas o nome em texto estruturado)</option>
+                            <option value="Não - Sugestão Minimalista">Não (Preciso de uma sugestão minimalista em código)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-[#CCD6F6] mb-2">Estilo Visual Desejado</label>
+                        <select id="estiloVisual" class="w-full p-3 rounded-lg text-sm">
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="Moderno e Minimalista">Moderno e Minimalista (Espaços limpos, linhas finas)</option>
+                            <option value="Clássico e Tradicional">Clássico e Tradicional (Formalidade e solidez)</option>
+                            <option value="Colorido e Descontraído">Colorido e Descontraído</option>
+                            <option value="Dark Mode Nativo">Modo Escuro (Dark Mode) Nativo</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-[#CCD6F6] mb-2">Cores Principais (Hexadecimal / Nome)</label>
+                        <input type="text" id="coresPreferidas" placeholder="Ex: #0A192F, Azul Escuro e Dourado" class="w-full p-3 rounded-lg text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-[#CCD6F6] mb-2">Cores Proibidas (Não usar de jeito nenhum)</label>
+                        <input type="text" id="coresProibidas" placeholder="Ex: Não usar Vermelho ou Amarelo" class="w-full p-3 rounded-lg text-sm">
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-[#112240] p-6 rounded-xl border border-[#233554] shadow-xl">
+                <div class="flex items-center space-x-3 mb-6">
+                    <span class="text-premiumGold font-bold text-xl">03.</span>
+                    <h2 class="text-xl font-semibold tracking-wide border-b-2 border-premiumGold pb-1">Diagnóstico de Dores e Operação</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-[#CCD6F6] mb-2">Como os agendamentos são feitos hoje?</label>
+                        <select id="processoAgenda" class="w-full p-3 rounded-lg text-sm">
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="Papel/Agenda Física">Papel / Agenda Física</option>
+                            <option value="WhatsApp Manual">WhatsApp Manual</option>
+                            <option value="Google Calendar">Google Calendar / Ferramentas Digitais</option>
+                            <option value="Não possui processo">Não há um processo definido</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-[#CCD6F6] mb-2">Maior dor de cabeça atual com a agenda</label>
+                        <select id="dorAgenda" class="w-full p-3 rounded-lg text-sm">
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="Esquecimento de clientes">Esquecimento de clientes (Faltas)</option>
+                            <option value="Choque de horários">Choque de horários/Conflitos</option>
+                            <option value="Falta de flexibilidade">Falta de flexibilidade para reagendar</option>
+                            <option value="Outro">Outras dores operacionais</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-[#CCD6F6] mb-2">Necessita de Controle Financeiro Diário?</label>
+                        <select id="controleFinanceiro" class="w-full p-3 rounded-lg text-sm">
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="Sim - Fluxo completo">Sim (Registrar entradas, saídas e relatórios)</option>
+                            <option value="Sim - Apenas Entradas">Sim (Apenas registrar o faturamento do dia)</option>
+                            <option value="Não necessário">Não vejo necessidade nesta fase</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-[#CCD6F6] mb-2">Comunicação automatizada (Ex: Avisos WhatsApp)</label>
+                        <select id="comunicacaoAvisos" class="w-full p-3 rounded-lg text-sm">
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="Sim - Gerar texto pronto para WhatsApp">Sim (Gerar mensagens prontas para eu disparar)</option>
+                            <option value="Não necessário">Não (O cliente não precisa de lembretes automáticos)</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-[#112240] p-6 rounded-xl border border-[#233554] shadow-xl">
+                <div class="flex items-center space-x-3 mb-6">
+                    <span class="text-premiumGold font-bold text-xl">04.</span>
+                    <h2 class="text-xl font-semibold tracking-wide border-b-2 border-premiumGold pb-1">Funcionalidades Obrigatórias (Escopo V1)</h2>
+                </div>
+
+                <p class="text-xs text-[#8892B0] mb-4">Marque os módulos essenciais que farão parte do desenvolvimento inicial:</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label class="flex items-center space-x-3 bg-[#0A192F] p-3 rounded-lg border border-[#233554] cursor-pointer hover:border-premiumGold transition">
+                        <input type="checkbox" name="recursos" value="Tela de Login" class="w-4 h-4 text-premiumGold rounded bg-slate-900 border-slate-700 focus:ring-0">
+                        <span class="text-sm text-[#CCD6F6]">Tela de Login / Autenticação</span>
+                    </label>
+                    <label class="flex items-center space-x-3 bg-[#0A192F] p-3 rounded-lg border border-[#233554] cursor-pointer hover:border-premiumGold transition">
+                        <input type="checkbox" name="recursos" value="Calendário Interativo" class="w-4 h-4 text-premiumGold rounded bg-slate-900 border-slate-700 focus:ring-0">
+                        <span class="text-sm text-[#CCD6F6]">Calendário Interativo (Agendamentos)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 bg-[#0A192F] p-3 rounded-lg border border-[#233554] cursor-pointer hover:border-premiumGold transition">
+                        <input type="checkbox" name="recursos" value="Cadastro de Clientes" class="w-4 h-4 text-premiumGold rounded bg-slate-900 border-slate-700 focus:ring-0">
+                        <span class="text-sm text-[#CCD6F6]">Cadastro de Clientes e Histórico</span>
+                    </label>
+                    <label class="flex items-center space-x-3 bg-[#0A192F] p-3 rounded-lg border border-[#233554] cursor-pointer hover:border-premiumGold transition">
+                        <input type="checkbox" name="recursos" value="Fluxo de Caixa" class="w-4 h-4 text-premiumGold rounded bg-slate-900 border-slate-700 focus:ring-0">
+                        <span class="text-sm text-[#CCD6F6]">Fluxo de Caixa Simples (Entradas/Saídas)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 bg-[#0A192F] p-3 rounded-lg border border-[#233554] cursor-pointer hover:border-premiumGold transition">
+                        <input type="checkbox" name="recursos" value="To-Do List" class="w-4 h-4 text-premiumGold rounded bg-slate-900 border-slate-700 focus:ring-0">
+                        <span class="text-sm text-[#CCD6F6]">Lista de Tarefas Diárias (To-Do)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 bg-[#0A192F] p-3 rounded-lg border border-[#233554] cursor-pointer hover:border-premiumGold transition">
+                        <input type="checkbox" name="recursos" value="Dashboard" class="w-4 h-4 text-premiumGold rounded bg-slate-900 border-slate-700 focus:ring-0">
+                        <span class="text-sm text-[#CCD6F6]">Dashboard / Painel Gerencial Visual</span>
+                    </label>
+                </div>
+
+                <div class="mt-6">
+                    <label class="block text-sm font-medium text-[#CCD6F6] mb-2">Dispositivo Majoritário de Acesso</label>
+                    <select id="dispositivoFoco" class="w-full p-3 rounded-lg text-sm">
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="Mobile First">Celular / Smartphone (Mobile First)</option>
+                        <option value="Desktop">Computador / Notebook</option>
+                        <option value="Responsivo Total">Ambos (Exige responsividade fluida)</option>
+                    </select>
+                </div>
+            </section>
+
+            <div class="text-center pt-4">
+                <button type="button" onclick="gerarPromptIA()" class="w-full md:w-auto bg-gradient-to-r from-premiumGold to-[#AA8C2C] text-premiumBlue font-bold px-8 py-4 rounded-xl shadow-lg hover:from-white hover:to-white hover:scale-[1.02] transition transform duration-200 uppercase tracking-wider text-sm">
+                    Gerar Prompt Perfeito para a IA 🚀
+                </button>
+            </div>
+        </form>
+
+        <div id="resultadoContainer" class="mt-12 hidden transition-all duration-300">
+            <h3 class="text-xl font-bold text-premiumGold mb-3 flex items-center justify-between">
+                <span>Prompt Copiável Pronto:</span>
+                <button onclick="copiarPrompt()" class="text-xs bg-[#233554] text-white px-3 py-1 rounded hover:bg-premiumGold hover:text-premiumBlue transition">
+                    Copiar Código
+                </button>
+            </h3>
+            <textarea id="promptGerado" rows="12" class="w-full p-4 rounded-xl text-xs font-mono bg-[#0A192F] border border-premiumGold text-gray-200 leading-relaxed readonly"></textarea>
+            <p class="text-xs text-emerald-400 mt-2 text-center font-medium">✓ Tudo pronto! Copie o texto acima e insira diretamente no chat da IA de desenvolvimento.</p>
+        </div>
+
+    </div>
+
+    <script>
+        function gearMapeamentoCheckboxes() {
+            const checkboxes = document.querySelectorAll('input[name="recursos"]:checked');
+            let recursos = [];
+            checkboxes.forEach((cb) => recursos.push(cb.value));
+            return recursos.length > 0 ? recursos.join(', ') : 'Não especificado';
+        }
+
+        function gerarPromptIA() {
+            const perfil = document.getElementById('tipoPerfil').value || 'Não informado';
+            const nome = document.getElementById('nomeCliente').value || 'Cliente Não Especificado';
+            const ramo = document.getElementById('ramoAtuacao').value || 'Não informado';
+            const logo = document.getElementById('possuiLogo').value || 'Não informado';
+            const estilo = document.getElementById('estiloVisual').value || 'Não informado';
+            const cores = document.getElementById('coresPreferidas').value || 'Cores padrão modernas';
+            const coresProibidas = document.getElementById('coresProibidas').value || 'Nenhuma';
+            const agenda = document.getElementById('processoAgenda').value || 'Não informado';
+            const dor = document.getElementById('dorAgenda').value || 'Não informado';
+            const financeiro = document.getElementById('controleFinanceiro').value || 'Não informado';
+            const avisos = document.getElementById('comunicacaoAvisos').value || 'Não informado';
+            const foco = document.getElementById('dispositivoFoco').value || 'Responsivo';
+            const recursosSelecionados = gearMapeamentoCheckboxes();
+
+            const textoPrompt = `Atue como um Engenheiro de Software Sênior e Especialista em Front-end. Preciso que você desenvolva a Versão 1 (MVP) de um aplicativo com base no seguinte levantamento de requisitos:
+
+--- 📋 DADOS DO PROJETO & CLIENTE ---
+- Tipo de Perfil: ${perfil}
+- Nome do Cliente/Empresa: ${nome}
+- Ramo de Atuação: ${ramo}
+
+--- 🎨 IDENTIDADE VISUAL E ESTILO ---
+- Status da Logo: ${logo}
+- Estilo Desejado: ${style = estilo}
+- Paleta de Cores Solicitada: ${cores}
+- Cores Proibidas: ${coresProibidas}
+
+--- 🛠️ REQUISITOS OPERACIONAIS E DORES ---
+- Situação Atual da Agenda: ${agenda}
+- Maior Dor Identificada: ${dor}
+- Escopo Financeiro: ${financeiro}
+- Comunicação: ${avisos}
+- Dispositivo Foco: ${fco = foco}
+
+--- 🚀 FUNCIONALIDADES OBRIGATÓRIAS (V1) ---
+[${recursosSelecionados}]
+
+--- ⚠️ DIRETRIZES TÉCNICAS DE ENTREGA (ESTRITA) ---
+1. Crie o código em um arquivo ÚNICO "index.html" estruturado com CSS estruturado (use Tailwind via CDN ou estilos embutidos aplicando fielmente as cores solicitadas pelo cliente).
+2. Utilize exclusivamente o "LocalStorage" do navegador para garantir a persistência completa dos dados (agendamentos, cadastros, histórico, tarefas e movimentações financeiras). Os dados NÃO podem sumir ao atualizar a página (F5).
+3. Inclua dados fictícios iniciais (mockados) para que o dashboard e as telas já iniciem preenchidas visualmente de forma bonita e profissional.
+4. O design precisa ser totalmente responsivo focado em: ${foco}.
+5. Entregue apenas o código limpo, modular, bem comentado e pronto para execução local imediata no navegador.`;
+
+            document.getElementById('promptGerado').value = textoPrompt;
+            const container = document.getElementById('resultadoContainer');
+            container.classList.remove('hidden');
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copiarPrompt() {
+            const textarea = document.getElementById('promptGerado');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(textarea.value);
+            alert('Prompt copiado com sucesso! Agora é só colar na sua IA de desenvolvimento.');
+        }
+    </script>
+</body>
+</html>
